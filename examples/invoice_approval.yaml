@@ -1,0 +1,149 @@
+process:
+  name: "Invoice Approval Process"
+  description: "Standard process for reviewing and approving vendor invoices"
+  owner: "Finance Director"
+  department: "Finance"
+  objective: "Process vendor invoices accurately and efficiently within payment terms"
+
+  triggers:
+    - "Invoice received via email"
+    - "Invoice uploaded to AP portal"
+
+  success_criteria:
+    - "Invoice processed within 48 hours"
+    - "Payment made within terms (Net 30)"
+    - "No duplicate payments"
+    - "Proper GL coding applied"
+
+  exceptions:
+    - "Invoice over $10,000 requires CFO approval"
+    - "Missing PO number - contact requestor"
+    - "Pricing discrepancy - resolve with vendor"
+
+  frequency: "Daily (approximately 50-100 invoices per day)"
+
+  tags:
+    - "finance"
+    - "accounts-payable"
+    - "procurement"
+
+  roles:
+    - name: "AP Clerk"
+      department: "Finance"
+
+    - name: "Department Manager"
+      department: "Various"
+
+    - name: "Finance Manager"
+      department: "Finance"
+
+    - name: "CFO"
+      department: "Executive"
+
+  steps:
+    - id: 1
+      name: "Receive Invoice"
+      description: "Invoice received from vendor via email or portal"
+      role: "AP Clerk"
+      type: "action"
+      inputs:
+        - "Vendor invoice"
+      outputs:
+        - "Invoice logged in system"
+      duration_estimate: "5 minutes"
+      next_step: 2
+
+    - id: 2
+      name: "Verify Invoice Details"
+      description: "Check invoice for completeness and match to PO"
+      role: "AP Clerk"
+      type: "decision"
+      inputs:
+        - "Invoice"
+        - "Purchase order"
+      outputs:
+        - "Verification result"
+      duration_estimate: "10 minutes"
+      decision:
+        condition: "Does invoice match PO and is complete?"
+        true_next: 3
+        false_next: 8
+
+    - id: 3
+      name: "Check Invoice Amount"
+      description: "Determine approval level based on invoice amount"
+      role: "AP Clerk"
+      type: "decision"
+      duration_estimate: "2 minutes"
+      decision:
+        condition: "What is the invoice amount?"
+        options:
+          "Under $1,000": 4
+          "$1,000 - $10,000": 5
+          "Over $10,000": 6
+
+    - id: 4
+      name: "Auto-Approve"
+      description: "Invoices under $1,000 are automatically approved"
+      role: "AP Clerk"
+      type: "action"
+      outputs:
+        - "Invoice approved"
+      duration_estimate: "2 minutes"
+      next_step: 7
+
+    - id: 5
+      name: "Department Manager Approval"
+      description: "Route to department manager for approval"
+      role: "Department Manager"
+      type: "decision"
+      duration_estimate: "1 hour"
+      decision:
+        condition: "Approve invoice?"
+        true_next: 7
+        false_next: 9
+
+    - id: 6
+      name: "CFO Approval"
+      description: "High-value invoices require CFO approval"
+      role: "CFO"
+      type: "decision"
+      duration_estimate: "4 hours"
+      decision:
+        condition: "Approve invoice?"
+        true_next: 7
+        false_next: 9
+
+    - id: 7
+      name: "Process Payment"
+      description: "Schedule invoice for payment batch"
+      role: "AP Clerk"
+      type: "action"
+      inputs:
+        - "Approved invoice"
+      outputs:
+        - "Payment scheduled"
+        - "Accounting entry created"
+      duration_estimate: "10 minutes"
+      tools:
+        - "Accounting system"
+
+    - id: 8
+      name: "Request Clarification"
+      description: "Contact vendor or requestor for missing information"
+      role: "AP Clerk"
+      type: "action"
+      outputs:
+        - "Clarification request sent"
+      duration_estimate: "15 minutes"
+      next_step: 2
+      notes: "Invoice on hold until clarification received"
+
+    - id: 9
+      name: "Reject Invoice"
+      description: "Return invoice to vendor with reason for rejection"
+      role: "AP Clerk"
+      type: "action"
+      outputs:
+        - "Rejection notice sent"
+      duration_estimate: "15 minutes"

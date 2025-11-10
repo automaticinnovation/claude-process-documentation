@@ -1,0 +1,264 @@
+process:
+  name: "Customer Onboarding"
+  description: "Process for onboarding new enterprise customers"
+  owner: "Sarah Johnson"
+  department: "Customer Success"
+  objective: "Ensure smooth and efficient onboarding of new enterprise customers within 30 days"
+  scope: "Applies to all enterprise-tier customers (>$50K annual contract value)"
+
+  triggers:
+    - "New enterprise contract signed"
+    - "Customer upgrade to enterprise tier"
+
+  success_criteria:
+    - "Customer completes onboarding within 30 days"
+    - "All integrations successfully configured"
+    - "Customer satisfaction score > 8/10"
+    - "Customer actively using core features"
+
+  exceptions:
+    - "Customer requests delayed start - requires VP approval"
+    - "Technical integration blocked - escalate to engineering"
+    - "Customer non-responsive - follow escalation protocol"
+
+  frequency: "As needed (approximately 5-10 new customers per month)"
+
+  tags:
+    - "customer-success"
+    - "onboarding"
+    - "enterprise"
+
+  roles:
+    - name: "Sales Team"
+      department: "Sales"
+      responsibilities:
+        - "Hand off customer information"
+        - "Introduce customer success team"
+
+    - name: "Customer Success Manager"
+      department: "Customer Success"
+      responsibilities:
+        - "Lead onboarding process"
+        - "Conduct kickoff meeting"
+        - "Track progress and milestones"
+
+    - name: "Implementation Engineer"
+      department: "Engineering"
+      responsibilities:
+        - "Configure technical integrations"
+        - "Provide technical training"
+
+    - name: "Account Manager"
+      department: "Sales"
+      responsibilities:
+        - "Monitor account health"
+        - "Address escalations"
+
+  steps:
+    - id: 1
+      name: "Receive Customer Handoff"
+      description: "Sales team provides customer information and contract details"
+      role: "Sales Team"
+      type: "action"
+      inputs:
+        - "Signed contract"
+        - "Customer contact information"
+        - "Use case documentation"
+      outputs:
+        - "Customer profile created in CRM"
+      duration_estimate: "1 hour"
+      tools:
+        - "Salesforce CRM"
+      next_step: 2
+
+    - id: 2
+      name: "Schedule Kickoff Meeting"
+      description: "Coordinate with customer stakeholders for initial kickoff call"
+      role: "Customer Success Manager"
+      type: "action"
+      inputs:
+        - "Customer contact information"
+        - "Calendar availability"
+      outputs:
+        - "Meeting scheduled"
+        - "Calendar invites sent"
+      duration_estimate: "30 minutes"
+      tools:
+        - "Google Calendar"
+        - "Zoom"
+      next_step: 3
+
+    - id: 3
+      name: "Conduct Kickoff Meeting"
+      description: "Initial meeting to understand requirements, set expectations, and establish timeline"
+      role: "Customer Success Manager"
+      type: "action"
+      inputs:
+        - "Customer use cases"
+        - "Onboarding checklist"
+      outputs:
+        - "Requirements documented"
+        - "Project timeline agreed"
+        - "Success criteria defined"
+      duration_estimate: "1-2 hours"
+      tools:
+        - "Zoom"
+        - "Confluence"
+      next_step: 4
+
+    - id: 4
+      name: "Assess Technical Requirements"
+      description: "Evaluate technical complexity and integration needs"
+      role: "Implementation Engineer"
+      type: "decision"
+      inputs:
+        - "Customer requirements"
+        - "Technical architecture"
+      outputs:
+        - "Technical assessment report"
+      duration_estimate: "2-4 hours"
+      tools:
+        - "Technical documentation"
+      decision:
+        condition: "Are custom integrations required?"
+        true_next: 5
+        false_next: 7
+
+    - id: 5
+      name: "Design Custom Integration"
+      description: "Create technical design for custom API integrations"
+      role: "Implementation Engineer"
+      type: "action"
+      inputs:
+        - "API documentation"
+        - "Integration requirements"
+      outputs:
+        - "Integration design document"
+        - "Implementation plan"
+      duration_estimate: "1-2 days"
+      tools:
+        - "API documentation"
+        - "Postman"
+      next_step: 6
+
+    - id: 6
+      name: "Implement Custom Integration"
+      description: "Build and configure custom API integrations"
+      role: "Implementation Engineer"
+      type: "action"
+      inputs:
+        - "Integration design"
+        - "API credentials"
+      outputs:
+        - "Working integration"
+        - "Test results"
+      duration_estimate: "3-5 days"
+      tools:
+        - "API platform"
+        - "Development environment"
+      next_step: 7
+
+    - id: 7
+      name: "Configure Standard Setup"
+      description: "Set up customer account with standard configurations"
+      role: "Implementation Engineer"
+      type: "action"
+      inputs:
+        - "Customer requirements"
+        - "Configuration templates"
+      outputs:
+        - "Configured customer account"
+        - "Access credentials"
+      duration_estimate: "4-6 hours"
+      tools:
+        - "Admin console"
+      next_step: 8
+
+    - id: 8
+      name: "Conduct Training Sessions"
+      description: "Provide comprehensive training to customer team on platform usage"
+      role: "Customer Success Manager"
+      type: "action"
+      inputs:
+        - "Training materials"
+        - "Customer user list"
+      outputs:
+        - "Trained users"
+        - "Training recordings"
+        - "Q&A documentation"
+      duration_estimate: "4-6 hours (across multiple sessions)"
+      tools:
+        - "Zoom"
+        - "Training platform"
+      next_step: 9
+
+    - id: 9
+      name: "Launch Trial Period"
+      description: "Customer begins using platform with support"
+      role: "Customer Success Manager"
+      type: "action"
+      inputs:
+        - "Configured account"
+        - "Training completion"
+      outputs:
+        - "Active customer usage"
+        - "Usage metrics tracking"
+      duration_estimate: "2 weeks"
+      tools:
+        - "Analytics dashboard"
+      next_step: 10
+
+    - id: 10
+      name: "Review Progress"
+      description: "Check in with customer to review progress and address issues"
+      role: "Customer Success Manager"
+      type: "decision"
+      inputs:
+        - "Usage metrics"
+        - "Customer feedback"
+      outputs:
+        - "Progress report"
+      duration_estimate: "1 hour"
+      tools:
+        - "Analytics dashboard"
+        - "Zoom"
+      decision:
+        condition: "Is customer on track for success?"
+        true_next: 11
+        false_next: 12
+
+    - id: 11
+      name: "Complete Onboarding"
+      description: "Finalize onboarding and transition to standard support"
+      role: "Customer Success Manager"
+      type: "action"
+      inputs:
+        - "Completion checklist"
+      outputs:
+        - "Onboarding completion certificate"
+        - "Handoff to account manager"
+      duration_estimate: "1 hour"
+      tools:
+        - "CRM"
+
+    - id: 12
+      name: "Address Blockers"
+      description: "Work with customer to resolve issues preventing successful onboarding"
+      role: "Customer Success Manager"
+      type: "action"
+      inputs:
+        - "Blocker documentation"
+        - "Customer concerns"
+      outputs:
+        - "Action plan"
+        - "Resolved issues"
+      duration_estimate: "Varies"
+      tools:
+        - "Project management tool"
+      next_step: 10
+      notes: "May require escalation to engineering or account management"
+
+  metadata:
+    version: "2.1"
+    last_updated: "2024-01-15"
+    process_category: "Customer Success"
