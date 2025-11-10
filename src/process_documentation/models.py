@@ -109,8 +109,22 @@ class Process(BaseModel):
         return list(set(step.role for step in self.steps))
 
     def to_dict(self) -> Dict[str, Any]:
-        """Convert process to dictionary."""
-        return self.model_dump()
+        """Convert process to dictionary with proper enum serialization."""
+        data = self.model_dump(mode='python')
+        # Recursively convert all enums to their string values
+        return self._serialize_dict(data)
+
+    @staticmethod
+    def _serialize_dict(obj: Any) -> Any:
+        """Recursively serialize objects, converting enums to strings."""
+        if isinstance(obj, dict):
+            return {k: Process._serialize_dict(v) for k, v in obj.items()}
+        elif isinstance(obj, list):
+            return [Process._serialize_dict(item) for item in obj]
+        elif isinstance(obj, Enum):
+            return obj.value
+        else:
+            return obj
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "Process":
